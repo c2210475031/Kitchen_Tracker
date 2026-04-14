@@ -46,12 +46,14 @@ fun BarcodeTab(
                             val csvName = com.example.barcode_test6.utils.getFoodNameFromCsv(context, scannedValue)
                             if (csvName != null) {
                                 newFoodName = csvName
+                                android.widget.Toast.makeText(context, "Data retrieved from .csv.", android.widget.Toast.LENGTH_LONG).show()
                             } else {
                                 coroutineScope.launch {
                                     isSearching = true
                                     val apiName = fetchProductNameFromAPI(scannedValue)
                                     if (apiName != null) {
                                         newFoodName = apiName
+                                        android.widget.Toast.makeText(context, "Data retrieved from API.", android.widget.Toast.LENGTH_LONG).show()
                                     }
                                     isSearching = false
                                 }
